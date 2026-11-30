@@ -8,11 +8,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: npm install
         run: npm install
 
       - name: install vsce
-        run: npm i -g @vscode/vsce
+        run: npm i -g @vscode/vsce@4.0.2
 
       - name: set git variables
         run: |
@@ -30,9 +34,7 @@ jobs:
         run: npm run bundle
 
       - name: publish vsce
-        run: "vsce publish patch -p $VSCE_TOKEN -m 'CI: bumps version to %s'"
-        env:
-          VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
+        run: "vsce publish patch --oidc -m 'CI: bumps version to %s'"
 
       - name: git push
         run: git push origin -u ${{ github.ref_name }} --tags
