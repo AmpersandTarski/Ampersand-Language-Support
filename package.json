@@ -248,7 +248,8 @@
         "package": "npm run esbuild-base -- --minify",
         "esbuild-base": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node",
         "esbuild": "npm run esbuild-base -- --sourcemap",
-        "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch"
+        "esbuild-watch": "npm run esbuild-base -- --sourcemap --watch",
+        "test:syntax": "node syntaxes/test/check-grammar.js"
     },
     "dependencies": {
         "@types/node": "^24.0.13",
@@ -258,5 +259,9 @@
         "npm": "^11.4.2",
         "ts-node": "^10.9.2",
         "typescript": "^5.8.3"
+    },
+    "devDependencies": {
+        "vscode-oniguruma": "^2.0.1",
+        "vscode-textmate": "^9.4.0"
     }
 }

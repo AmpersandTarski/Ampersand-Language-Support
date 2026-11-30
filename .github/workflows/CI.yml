@@ -26,6 +26,9 @@ jobs:
       -
         name: compile
         run: npm run compile
+      -
+        name: check the syntax colouring
+        run: npm run test:syntax
 
   deploy:
     name: Deploy Extension 🥧

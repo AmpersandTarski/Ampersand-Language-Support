@@ -1,0 +1,192 @@
+-- Expectations: a line `--@ text => scope` holds for the token `text` on the nearest code line above it; `=> !scope` says it lacks that scope.
+CONTEXT Shop, Archive NAMED Kaart INCLUDES Gnu FROM "gnu.adl" ["Migrating"] AS G NAMED Kaart,
+  Other FROM "other.adl"
+--@ CONTEXT => keyword
+--@ Shop => entity.name.namespace
+--@ NAMED => keyword
+--@ INCLUDES => keyword
+--@ FROM => keyword
+--@ gnu.adl => string.quoted
+--@ AS => keyword
+--@ G => entity.name.namespace
+--@ Other => entity.name.namespace
+--@ FROM => keyword
+
+INTERFACE Overview ON Gnu FROM "gnu.adl" FOR Clerk, Manager
+--@ INTERFACE => keyword
+--@ Overview => entity.name.interface
+--@ ON => keyword
+--@ Gnu => entity.name.namespace
+--@ FROM => keyword
+--@ FOR => keyword
+--@ Clerk => variable.other.role
+--@ Manager => variable.other.role
+
+FRONTEND Portal ON Gnu FOR Citizen
+--@ FRONTEND => keyword
+--@ Portal => entity.name
+--@ ON => keyword
+--@ Citizen => variable.other.role
+
+TRANSACTIONAL INTERFACE NewOrder LABEL "New order" : I[Order] cRud BOX <TABLE sortable hideOnNoRecords title="Orders">
+--@ TRANSACTIONAL => keyword
+--@ NewOrder => entity.name.interface
+--@ LABEL => keyword
+--@ I => constant.language
+--@ Order => entity.name.type.concept
+--@ cRud => meta.boxitem.crud
+--@ BOX => keyword
+--@ TABLE => support.class.template
+--@ sortable => entity.other.attribute-name
+--@ title => entity.other.attribute-name
+  [ "Customer" : customer CRud <CustomerView>
+--@ "Customer" => entity.name.tag.label
+--@ customer => variable.other.relation
+--@ CRud => meta.boxitem.crud
+--@ CustomerView => entity.name.view
+  , amount : amount\/amount~;r
+--@ amount => entity.name.tag.label
+--@ \/ => keyword.operator
+--@ ; => keyword.operator
+  , text : TXT "hello"
+--@ TXT => keyword
+  , sub : r LINKTO INTERFACE Other
+--@ LINKTO => keyword
+--@ Other => entity.name.interface
+  ]
+
+CONTEXT Shop IN ENGLISH MARKDOWN
+--@ Shop => entity.name.namespace
+--@ IN => keyword
+--@ ENGLISH => keyword
+--@ MARKDOWN => keyword
+
+-- A concept called ON and a concept called AS are no keywords here.
+CONCEPT ON "a concept named ON"
+--@ ON => entity.name.type.concept
+--@ ON => !keyword
+CLASSIFY AS ISA FROM
+--@ AS => entity.name.type.concept
+--@ AS => !keyword
+--@ ISA => keyword
+--@ FROM => !keyword
+RELATION owns[AS*ON] [UNI,TOT]
+--@ RELATION => keyword
+--@ owns => entity.name.function.relation
+--@ AS => entity.name.type.concept
+--@ AS => !keyword
+--@ ON => !keyword
+--@ UNI => storage.modifier
+--@ TOT => storage.modifier
+MEANING IN DUTCH "bezit"
+--@ MEANING => keyword
+--@ DUTCH => keyword
+RELATION Shop.name[Order*Name] = [ ("o1", "Alice"); ("o2", "Bob") ].
+--@ Shop.name => entity.name.function.relation
+REPRESENT Name, Code TYPE ALPHANUMERIC
+--@ REPRESENT => keyword
+--@ ALPHANUMERIC => support.type
+--@ Code => entity.name.type.concept
+
+RULE ordered LABEL "Every order is ordered" : order |- customer;customer~
+--@ RULE => keyword
+--@ ordered => entity.name.rule
+--@ |- => keyword.operator
+MEANING {+ Every *order* has a customer. +}
+--@ MEANING => keyword
+VIOLATION (TXT "Order ", SRC I, TXT " has no customer", TGT I[Customer])
+--@ VIOLATION => keyword
+--@ SRC => keyword
+--@ TGT => keyword
+RULE order |- -customer!V[Order*Customer]
+--@ order => variable.other.relation
+--@ V => constant.language
+
+ROLE ExecEngine MAINTAINS fixOrder, ordered
+--@ ROLE => keyword
+--@ ExecEngine => variable.other.role
+--@ MAINTAINS => keyword
+--@ fixOrder => variable.other.rule
+--@ ordered => variable.other.rule
+ROLE Clerk ISA Employee
+--@ ISA => keyword
+--@ Employee => variable.other.role
+
+ENFORCE total := amount;price
+--@ ENFORCE => keyword
+--@ total => variable.other.relation
+--@ := => keyword.operator
+ENFORCE copyDone LABEL "Copied" : copy >: new.name /\ old.name
+--@ copyDone => entity.name.rule
+--@ copy => variable.other.relation
+--@ >: => keyword.operator
+--@ new.name => variable.other.relation
+
+VIEW CustomerView : Customer DEFAULT { name : name, sep : TXT " " } HTML TEMPLATE "View.html" ENDVIEW
+--@ VIEW => keyword
+--@ CustomerView => entity.name.view
+--@ DEFAULT => keyword
+--@ HTML => keyword
+--@ ENDVIEW => keyword
+
+IDENT orderId : Order (name, customer)
+--@ IDENT => keyword
+--@ orderId => entity.name
+
+PURPOSE RULE ordered IN ENGLISH {+ We need it. +}
+--@ PURPOSE => keyword
+--@ ordered => entity.name.rule
+
+POPULATION Order CONTAINS [ "o1", "o2" ]
+--@ POPULATION => keyword
+--@ CONTAINS => keyword
+POPULATION price[Order*Price] CONTAINS [ ("o1", 12.5), ("o2", 2026-11-30) ]
+--@ 12.5 => constant.numeric
+--@ 2026-11-30 => constant.numeric
+POPULATION ok[Order*Ok] CONTAINS [ ("o1", TRUE) ]
+--@ TRUE => constant.language
+
+RULE fixOrder : order - customer;V
+VIOLATION (TXT "{EX} InsPair;customer;Order;", SRC I, TXT ";Customer;", TGT I)
+--@ {EX} => keyword.other.execengine
+--@ InsPair => support.function.execengine
+
+{- a block comment {- nested -} still comment -}
+--@ nested => comment.block
+--@ still => comment.block
+--#IF Migrating
+--@ IF => keyword.control.directive
+--@ Migrating => variable.other.preprocessor
+INCLUDE "other.adl" ["Migrating"]
+--@ INCLUDE => keyword
+--#ENDIF
+--@ ENDIF => keyword.control.directive
+-- Single-letter concepts that look like a CRUD annotation.
+CLASSIFY R ISA C
+--@ R => entity.name.type.concept
+--@ C => entity.name.type.concept
+--@ C => !crud
+CLASSIFY D IS U /\ CD
+--@ U => !crud
+--@ CD => entity.name.type.concept
+REPRESENT U, D TYPE INTEGER
+--@ D => !crud
+--@ INTEGER => support.type
+VIEW RView : R
+--@ RView => entity.name.view
+--@ R => entity.name.type.concept
+--@ R => !crud
+  { txt : TXT "R" }
+ENDVIEW
+
+-- See Issue #1775 and file: "other.adl" at https://example.org; **important** and `code`.
+--@ #1775 => markup.other.issue
+--@ other.adl => markup.other.filename
+--@ https://example.org; => markup.underline.link
+--@ **important** => markup.other.highlight
+--@ `code` => markup.raw.inline
+--$ A subsection
+--@ A subsection => comment.line.double-dash.subsectionheader
+ENDCONTEXT
+--@ ENDCONTEXT => keyword
+
