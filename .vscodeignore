@@ -12,4 +12,4 @@ typings/**
 node_modules
 src/
 tsconfig.json
-webpack.config.js
+webpack.config.jssyntaxes/test/**

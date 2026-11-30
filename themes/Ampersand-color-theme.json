@@ -247,7 +247,10 @@
             }
         },
         {
-            "scope": "source.ampersand markup.other.preprocessor.keyword.ampersand",
+            "scope": [
+                "source.ampersand markup.other.preprocessor.keyword.ampersand",
+                "source.ampersand keyword.control.directive.preprocessor"
+            ],
             "settings": {
                 "foreground": "#f0d0b0",
                 "fontStyle": "bold italic"
@@ -261,7 +264,10 @@
             }
         },
         {
-            "scope": "source.ampersand meta.block.documentation",
+            "scope": [
+                "source.ampersand meta.block.documentation",
+                "source.ampersand string.unquoted.markup"
+            ],
             "settings": {
                 "foreground": "#209020"
             }
@@ -286,7 +292,13 @@
             }
         },
         {
-            "scope": "source.ampersand keyword",
+            "scope": [
+                "source.ampersand keyword",
+                "source.ampersand keyword.other",
+                "source.ampersand storage.modifier.property",
+                "source.ampersand support.type.ttype",
+                "source.ampersand constant.language"
+            ],
             "settings": {
                 "foreground": "#FFC080F0",
                 "fontStyle": "bold"
@@ -329,7 +341,10 @@
         {
             "scope": [
                 "source.ampersand keyword.operator.violation.txt.wellknown-function",
-                "source.ampersand wellknown.templatename.box.header.ampersand"
+                "source.ampersand wellknown.templatename.box.header.ampersand",
+                "source.ampersand support.class.template",
+                "source.ampersand keyword.other.execengine",
+                "source.ampersand support.function.execengine"
             ],
             "settings": {
                 "foreground": "#60A000",
@@ -339,7 +354,8 @@
         {
             "scope": [
                 "source.ampersand keyword.operator.violation.txt.unknown-function",
-                "source.ampersand unknown.templatename.box.header.ampersand"
+                "source.ampersand unknown.templatename.box.header.ampersand",
+                "source.ampersand entity.name.class.template"
             ],
             "settings": {
                 "foreground": "#70C000",
@@ -360,6 +376,32 @@
             }
         },
         {
+            "scope": "source.ampersand comment.line punctuation.definition.comment",
+            "settings": {
+                "foreground": "#546E7A",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": "source.ampersand comment.block punctuation.definition.comment",
+            "settings": {
+                "foreground": "#808080",
+                "fontStyle": ""
+            }
+        },
+        {
+            "scope": "source.ampersand string.quoted punctuation.definition.string",
+            "settings": {
+                "foreground": "#C0c040"
+            }
+        },
+        {
+            "scope": "source.ampersand string.unquoted.markup punctuation.definition.markup",
+            "settings": {
+                "foreground": "#209020"
+            }
+        },
+        {
             "scope": "source.ampersand definition",
             "settings": {
                 "foreground": "#80A060",
@@ -370,7 +412,10 @@
             "scope": [
                 "source.ampersand entity.name.concept",
                 "source.ampersand entity.name.relation",
-                "source.ampersand entity.name.rule"
+                "source.ampersand entity.name.rule",
+                "source.ampersand entity.name",
+                "source.ampersand entity.name.type",
+                "source.ampersand entity.name.function"
             ],
             "settings": {
                 "foreground": "#40A060"
@@ -388,7 +433,8 @@
                 "source.ampersand variable.relation",
                 "source.ampersand variable.rule",
                 "source.ampersand variable.boxtype.userdefined",
-                "source.ampersand variable.view.userdefined"
+                "source.ampersand variable.view.userdefined",
+                "source.ampersand variable.other"
             ],
             "settings": {
                 "foreground": "#40A060"
@@ -409,7 +455,8 @@
         {
             "scope": [
                 "source.ampersand variable.boxtype.predefined",
-                "source.ampersand variable.view.predefined"
+                "source.ampersand variable.view.predefined",
+                "source.ampersand entity.other.attribute-name"
             ],
             "settings": {
                 "foreground": "#FFC080F0",
@@ -419,7 +466,8 @@
         {
             "scope": [
                 "source.ampersand string.quoted",
-                "source.ampersand meta.box.body.label.text"
+                "source.ampersand meta.box.body.label.text",
+                "source.ampersand entity.name.tag.label"
             ],
             "settings": {
                 "foreground": "#C0c040"

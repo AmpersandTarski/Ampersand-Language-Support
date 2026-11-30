@@ -8,6 +8,22 @@
     Details are here: https://github.com/phips28/gh-action-bump-version#workflow
 -->
 
+## Version [0.4.68]
+
+- The syntax colouring follows the syntax of Ampersand 6.
+  The grammar is rewritten after the lexer and the parser of the compiler, so that statements spread over several lines,
+  qualified names (`Shop.Order`), `LABEL`, `ENFORCE` with a name, and the statements outside a context
+  (`CONTEXT A INCLUDES B FROM "b.adl" AS X NAMED Db`, `INTERFACE i ON Ctx FOR Role`, `FRONTEND Portal ON Ctx`) are coloured.
+  The words `INCLUDES`, `FROM`, `AS`, `NAMED`, `ON` and `FRONTEND` are coloured as keywords only in those statements,
+  because the compiler accepts them as names elsewhere.
+- The grammar no longer marks text that it does not recognise as illegal; the checker of the compiler reports errors.
+  Over the 357 scripts in the Ampersand repository that the compiler accepts, the previous grammar marked 28,094 tokens as illegal.
+  With that marking go the checks on the attributes of each BOX template and the distinction between known and unknown ExecEngine functions;
+  a known template name (`FORM`, `TABLE`, `TABS`, `RAW`, `PROPBUTTON`, `FACETS`, `FILTEREDDROPDOWN`) still has its own colour.
+- A string ends at the end of its line, as in the lexer, so an open quote does not recolour the rest of the file.
+- The old declaration `r :: A * B` is no longer coloured as a declaration, because the compiler no longer accepts it.
+- `npm run test:syntax` checks the grammar against the expectations in `syntaxes/test/ampersand.fixture.adl`, and runs in CI.
+
 ## Versions [0.4.9] up to [0.4.?]
 
 - No functional changes. We did some experimentation with automatic releasing.
