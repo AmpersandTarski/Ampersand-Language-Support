@@ -35,4 +35,6 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/master'
     uses: ./.github/workflows/Release.yml
-    secrets: inherit
+    permissions:
+      contents: write
+      id-token: write
