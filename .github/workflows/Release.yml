@@ -16,7 +16,7 @@ jobs:
         run: npm install
 
       - name: install vsce
-        run: npm i -g @vscode/vsce@4.0.2
+        run: npm i -g @vscode/vsce@4.1.1
 
       - name: set git variables
         run: |
