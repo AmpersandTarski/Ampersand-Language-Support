@@ -8,6 +8,7 @@ import {
   registerSettingsListener
 } from "./utils";
 import { ampersandVersionChecker } from "./ampersand";
+import { registerPrototypeEnvironmentCommand } from "./commands/configurePrototypeEnvironment";
 import { constants } from "./constants";
 import {
   checkVersionCommand,
@@ -30,6 +31,7 @@ export function activate(context: vscode.ExtensionContext) {
   ampersandVersionChecker.checkVersion();
 
   watcherUtils.setupLastRunningWatcher(context);
+  registerPrototypeEnvironmentCommand(context);
 
   pushDisposable(context, generatePrototypeCommand.commandName, () =>
     new generatePrototypeCommand().runCommand()

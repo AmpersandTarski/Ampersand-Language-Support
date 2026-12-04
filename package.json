@@ -105,6 +105,10 @@
                 "title": "Ampersand: Start checker"
             },
             {
+                "command": "extension.configurePrototypeEnvironment",
+                "title": "Ampersand: Configure Prototype Environment"
+            },
+            {
                 "command": "extension.generatePrototype",
                 "title": "Ampersand: Generate prototype"
             },
