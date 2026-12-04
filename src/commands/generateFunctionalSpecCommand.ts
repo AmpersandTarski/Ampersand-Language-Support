@@ -1,27 +1,14 @@
+import type { ICommand } from "../interfaces/ICommand";
 import { extensionSettings, fileUtils, terminalUtils } from '../utils';
 import { terminalBuilder } from '../builders';
+import { ampersandVersionChecker } from "../ampersand";
 
 export class generateFunctionalSpecCommand implements ICommand {
     static commandName: string = "extension.generateFunctionalSpec";
 
     private builder: terminalBuilder = new terminalBuilder();
 
-    /**
-     * Executes the command to generate the functional specification documentation
-     * using the Ampersand tool. This method performs the following steps:
-     * 
-     * 1. Checks if the main script setting is defined in the extension settings.
-     *    If not, logs an error and returns.
-     * 2. Logs the main script setting.
-     * 3. Checks if the folder setting is defined in the extension settings.
-     *    If not, logs an error and returns.
-     * 4. Logs the folder setting.
-     * 5. Generates the path to the main script using the folder and main script settings.
-     * 6. Configures a terminal for running the Ampersand documentation command.
-     * 7. Constructs the documentation command with various options based on the extension settings.
-     * 8. Runs the constructed command in the configured terminal.
-     */
-    runCommand(): void {
+    async runCommand(): Promise<void> {
         if (extensionSettings.rootScriptName === undefined) {
             console.error("Main script not set in settings");
             return
@@ -35,6 +22,10 @@ export class generateFunctionalSpecCommand implements ICommand {
         console.info("Folder setting: " + extensionSettings.rootScriptFolder);
 
         const mainScriptPath: string = fileUtils.generateWorkspacePath([extensionSettings.rootScriptFolder, extensionSettings.rootScriptName]);
+
+        if (await ampersandVersionChecker.getVersion() === undefined) {
+            return;
+        }
 
         const terminal = this.builder.setName("Ampersand generate functional spec")
             .setWorkingDir(['.'])

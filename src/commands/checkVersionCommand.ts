@@ -1,16 +1,14 @@
+import type { ICommand } from "../interfaces/ICommand";
 import * as vscode from 'vscode';
 import { ampersandVersionChecker } from '../ampersand';
 
 export class checkVersionCommand implements ICommand {
     static commandName: string = "extension.checkVersion";
 
-    runCommand() {
-        if (!vscode.workspace.rootPath) {
-            vscode.window.showWarningMessage("Checking ampersand only works if you work in a workspace.")
-            return;
+    async runCommand(): Promise<void> {
+        const version = await ampersandVersionChecker.getVersion();
+        if (version !== undefined) {
+            vscode.window.setStatusBarMessage("Your current Ampersand version is " + version, 10000);
         }
-
-        let versionString: string = ampersandVersionChecker.getVersion();
-        vscode.window.setStatusBarMessage("your current ampersand version is: " + versionString, 10000);
     }
 }

@@ -1,37 +1,43 @@
-import { extensionSettings, fileUtils, terminalUtils } from "../utils";
-import { terminalBuilder } from "../builders";
+import type { ICommand } from "../interfaces/ICommand";
+import { stat } from "fs/promises";
+import { join } from "path";
+import * as vscode from "vscode";
+import { terminalUtils } from "../utils";
+import type { Engine } from "./configurePrototypeEnvironment";
+
+const composeFiles = ["compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"];
+
+async function hasComposeFile(folder: string): Promise<boolean> {
+    const matches = await Promise.all(composeFiles.map(async file =>
+        (await stat(join(folder, file)).catch(() => undefined))?.isFile(),
+    ));
+    return matches.some(Boolean);
+}
 
 export class generatePrototypeCommand implements ICommand {
     static commandName: string = "extension.generatePrototype";
 
-    private builder: terminalBuilder = new terminalBuilder();
+    constructor(private readonly prepareEnvironment: (onReady: (engine: Engine) => void) => Promise<void>) {}
 
-    runCommand(): void {
-        if (extensionSettings.rootScriptName === undefined) {
-            console.error("Main script not set in settings");
-            return
-        };
-        console.info("Script setting: " + extensionSettings.rootScriptName);
-
-        if (extensionSettings.rootScriptFolder === undefined) {
-            console.error("Folder not set in settings");
+    async runCommand(): Promise<void> {
+        const { activeTextEditor } = vscode.window;
+        const folder = (activeTextEditor && vscode.workspace.getWorkspaceFolder(activeTextEditor.document.uri))
+            ?? vscode.workspace.workspaceFolders?.[0];
+        if (!folder) {
+            void vscode.window.showWarningMessage("Open the folder containing your Ampersand prototype before running it.");
             return;
-        };
-        console.info("Folder setting: " + extensionSettings.rootScriptFolder);
+        }
 
-        const mainScriptPath: string = fileUtils.generateWorkspacePath([extensionSettings.rootScriptFolder, extensionSettings.rootScriptName]);
+        const workspacePath = folder.uri.fsPath;
+        const deployPath = join(workspacePath, "deploy");
+        const cwd = !process.env.COMPOSE_FILE && !await hasComposeFile(workspacePath) && await hasComposeFile(deployPath)
+            ? deployPath
+            : workspacePath;
 
-        const terminal = this.builder.setName("Ampersand generate functional spec")
-            .setWorkingDir(['.'])
-            .getTerminal();
-
-        const documentationCommand: string = [
-            "docker compose up -d --build"
-        ]
-            .filter((x) => x.trim() !== "")
-            .join(" ");
-
-
-        terminalUtils.runCommandsInExistingTerminal(terminal, [documentationCommand]);
+        await this.prepareEnvironment(engine => {
+            const terminal = vscode.window.createTerminal({ name: "Ampersand Prototype", cwd });
+            terminal.show();
+            terminalUtils.runCommandsInExistingTerminal(terminal, [`${engine.toLowerCase()} compose up -d --build`]);
+        });
     }
 }
