@@ -1,12 +1,14 @@
+import type { ICommand } from "../interfaces/ICommand";
 import { extensionSettings, fileUtils, terminalUtils } from "../utils";
 import { terminalBuilder } from '../builders';
+import { ampersandVersionChecker } from "../ampersand";
 
 export class generateAtlasCommand implements ICommand {
     static commandName: string = "extension.generateAtlas";
 
     private builder: terminalBuilder = new terminalBuilder();
 
-    runCommand() {
+    async runCommand(): Promise<void> {
         if (extensionSettings.rootScriptName === undefined || extensionSettings.rootScriptFolder === undefined)
             return;
 
@@ -14,6 +16,10 @@ export class generateAtlasCommand implements ICommand {
 
         if (currentActiveFilePath === undefined)
             return;
+
+        if (await ampersandVersionChecker.getVersion() === undefined) {
+            return;
+        }
 
         const terminal = this.builder.setName("Ampersand generate functional spec")
             .getTerminal();

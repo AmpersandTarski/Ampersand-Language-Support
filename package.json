@@ -110,7 +110,7 @@
             },
             {
                 "command": "extension.generatePrototype",
-                "title": "Ampersand: Generate prototype"
+                "title": "Ampersand: Run Prototype"
             },
             {
                 "command": "extension.generateFunctionalSpec",

@@ -7,10 +7,14 @@ import { ampersandParser, ampersandVersionChecker } from '../ampersand';
 import { diagnosticUtils, fileUtils} from '../utils';
 
 export class daemonCommand {
-    static runDaemonCommand(context : vscode.ExtensionContext, oldTerminal : vscode.Terminal | null = null)
+    static async runDaemonCommand(context : vscode.ExtensionContext, oldTerminal : vscode.Terminal | null = null)
     {
         if (!vscode.workspace.rootPath) {
             vscode.window.showWarningMessage("Checking ampersand only works if you work in a workspace.")
+            return null;
+        }
+        const versionString = await ampersandVersionChecker.getVersion();
+        if (versionString === undefined) {
             return null;
         }
         // hashing the rootPath ensures we create a finite number of temp files
@@ -18,7 +22,6 @@ export class daemonCommand {
         let file = path.join(os.tmpdir(), "ampersandDaemon-" + hash + ".txt");
         context.subscriptions.push({dispose: () => {try {fs.unlinkSync(file);} catch (e) {};}});
         fs.writeFileSync(file, "");
-        let versionString : string = ampersandVersionChecker.getVersion();
         let runAmpersandCommand : string = "ampersand";
         var runAmpersandArgs : string = "";
         let version : string = versionString.substr(10,3) 

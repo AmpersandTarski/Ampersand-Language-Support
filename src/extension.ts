@@ -7,7 +7,6 @@ import {
   loadSettings,
   registerSettingsListener
 } from "./utils";
-import { ampersandVersionChecker } from "./ampersand";
 import { registerPrototypeEnvironmentCommand } from "./commands/configurePrototypeEnvironment";
 import { constants } from "./constants";
 import {
@@ -28,13 +27,11 @@ export function activate(context: vscode.ExtensionContext) {
   loadSettings(); // Load settings on startup
   registerSettingsListener(context); // Keep settings updated
 
-  ampersandVersionChecker.checkVersion();
-
   watcherUtils.setupLastRunningWatcher(context);
-  registerPrototypeEnvironmentCommand(context);
+  const preparePrototypeEnvironment = registerPrototypeEnvironmentCommand(context);
 
   pushDisposable(context, generatePrototypeCommand.commandName, () =>
-    new generatePrototypeCommand().runCommand()
+    new generatePrototypeCommand(preparePrototypeEnvironment).runCommand()
   );
   pushDisposable(context, generateAtlasCommand.commandName, () =>
     new generateAtlasCommand().runCommand()

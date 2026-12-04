@@ -9,6 +9,8 @@ export class watcherUtils {
         var oldWatcher : fs.FSWatcher | null = null;
         var oldTerminal : vscode.Terminal | null = null;
 
+        let starting = false;
+
         const cleanup = () => {
             if (oldWatcher != null)
                 oldWatcher.close();
@@ -22,16 +24,22 @@ export class watcherUtils {
 
         add(context, 'extension.startDaemon', () => daemonCommand.runDaemonCommand(context, oldTerminal));
 
-        function add(context: vscode.ExtensionContext,name : string, act : () => fs.FSWatcher | null)
+        function add(context: vscode.ExtensionContext,name : string, act : () => Promise<fs.FSWatcher | null>)
         {
-            const dispose = vscode.commands.registerCommand(name, () => {
+            const dispose = vscode.commands.registerCommand(name, async () => {
+                if (starting) {
+                    return;
+                }
+                starting = true;
                 try {
                     cleanup();
-                    oldWatcher = act();
+                    oldWatcher = await act();
                 }
                 catch (e) {
                     console.error("Ampersand extension failed in " + name + ": " + e);
                     throw e;
+                } finally {
+                    starting = false;
                 }
             });
             context.subscriptions.push(dispose);
