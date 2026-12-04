@@ -256,7 +256,7 @@
         "test:syntax": "node syntaxes/test/check-grammar.js"
     },
     "dependencies": {
-        "@types/node": "^24.0.13",
+        "@types/node": "^24.19.4",
         "@types/vscode": "^1.102.0",
         "@vscode/test-electron": "^2.5.2",
         "@vscode/vsce": "^3.6.0",
