@@ -9,7 +9,8 @@
         }
     },
     "mounts": [
-        "source=${localEnv:HOME}/.ssh/devcontainer-agent,target=/run/wsl-ssh-agent,type=bind,readonly"
+        "source=${localEnv:HOME}/.ssh/devcontainer-agent,target=/run/wsl-ssh-agent,type=bind,readonly",
+        "source=ampersand-language-support-codex,target=/home/node/.codex,type=volume"
     ],
     "remoteEnv": {
         "SSH_AUTH_SOCK": "/run/wsl-ssh-agent/agent.sock"
@@ -34,13 +35,13 @@
             },
             // Add the IDs of extensions you want installed when the container is created.
             "extensions": [
-                "dbaeumer.vscode-eslint", // ESLint extension
-                // Because of bug (see https://github.com/Microsoft/vscode/issues/45997):
+                "dbaeumer.vscode-eslint",
                 "bdsoftware.format-on-auto-save",
                 "mhutchie.git-graph",
                 "huizhou.githd",
                 "amodio.tsl-problem-matcher",
-                "christian-kohler.npm-intellisense"
+                "christian-kohler.npm-intellisense",
+                "openai.chatgpt"
             ]
         }
     }

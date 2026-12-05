@@ -7,6 +7,9 @@
             "TYPESCRIPT_NODE_VARIANT": "26-trixie"
         }
     },
+    "mounts": [
+        "source=ampersand-language-support-codex,target=/home/node/.codex,type=volume"
+    ],
     "postCreateCommand": [
         "sh",
         ".devcontainer/startup.sh"
@@ -27,14 +30,15 @@
             },
             // Add the IDs of extensions you want installed when the container is created.
             "extensions": [
-                "dbaeumer.vscode-eslint", // ESLint extension
-                // Because of bug (see https://github.com/Microsoft/vscode/issues/45997):
+                "dbaeumer.vscode-eslint",
                 "bdsoftware.format-on-auto-save",
                 "mhutchie.git-graph",
                 "huizhou.githd",
                 "amodio.tsl-problem-matcher",
-                "christian-kohler.npm-intellisense"
+                "christian-kohler.npm-intellisense",
+                "openai.chatgpt"
             ]
-        }
+        ]
     }
+}
 }
