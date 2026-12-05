@@ -1,0 +1,47 @@
+// For format details, see https://aka.ms/devcontainer.json.
+{
+    "name": "Node.js & TypeScript (WSL SSH agent)",
+    "build": {
+        "dockerfile": "../Dockerfile",
+        "context": "..",
+        "args": {
+            "TYPESCRIPT_NODE_VARIANT": "26-trixie"
+        }
+    },
+    "mounts": [
+        "source=${localEnv:HOME}/.ssh/devcontainer-agent,target=/run/wsl-ssh-agent,type=bind,readonly"
+    ],
+    "remoteEnv": {
+        "SSH_AUTH_SOCK": "/run/wsl-ssh-agent/agent.sock"
+    },
+    "postCreateCommand": [
+        "sh",
+        ".devcontainer/startup.sh"
+    ],
+    // Set *default* container specific settings.json values on container create.
+    "customizations": {
+        "vscode": {
+            // Set *default* container specific settings.json values on container create.
+            "settings": {
+                "editor.formatOnSave": true,
+                "files.autoSave": "afterDelay",
+                "[jsonc]": {
+                    "editor.defaultFormatter": "vscode.json-language-features"
+                },
+                "[json]": {
+                    "editor.defaultFormatter": "vscode.json-language-features"
+                }
+            },
+            // Add the IDs of extensions you want installed when the container is created.
+            "extensions": [
+                "dbaeumer.vscode-eslint", // ESLint extension
+                // Because of bug (see https://github.com/Microsoft/vscode/issues/45997):
+                "bdsoftware.format-on-auto-save",
+                "mhutchie.git-graph",
+                "huizhou.githd",
+                "amodio.tsl-problem-matcher",
+                "christian-kohler.npm-intellisense"
+            ]
+        }
+    }
+}

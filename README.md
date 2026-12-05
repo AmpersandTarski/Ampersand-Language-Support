@@ -14,6 +14,34 @@ This extension provides langauge support for the [Ampersand](http://ampersandtar
 - In order to use the ampersand commands, it is required that you have [the ampersand executable](https://github.com/AmpersandTarski/Ampersand/releases/latest) in your path. Make sure it is a recent version.
 - In order to get syntax coloring, select the Ampersand coloring theme as the default theme for `.adl` (and `*.amplog`) files. The reason for this is that default syntax coloring is designed for traditional languages (e.g. PHP), and Ampersand is far from that. 
 
+## Developing in a dev container
+
+Choose **Node.js & TypeScript** in VS Code to use its built-in SSH agent forwarding. This configuration needs no dedicated agent directory on the host. [VS Code SSH credential documentation](https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials#_using-ssh-keys)
+
+If agent forwarding fails in WSL, set up the optional direct connection from a
+WSL terminal. Use a directory reserved for the agent socket and replace
+`id_ed25519` with the name of your existing GitHub key if needed.
+
+```sh
+install -d -m 700 "$HOME/.ssh/devcontainer-agent"
+agent_socket="$HOME/.ssh/devcontainer-agent/agent.sock"
+if [ ! -S "$agent_socket" ]; then
+    ssh-agent -a "$agent_socket" >/dev/null
+fi
+export SSH_AUTH_SOCK="$agent_socket"
+ssh-add "$HOME/.ssh/id_ed25519"
+ssh-add -l
+```
+
+From the same WSL terminal, open the repository with `code .`. In the Command
+Palette, run **Dev Containers: Reopen in Container** and choose
+**Node.js & TypeScript (WSL SSH agent)**. If the repository is already open in a
+container, use **Dev Containers: Switch Container**. The WSL variant mounts only
+the dedicated socket directory, read-only. The private key stays in WSL.
+
+In the VS Code terminal inside the WSL variant, verify the connection with
+`ssh-add -l` and `git fetch origin`.
+
 ## How to use this extension
 
 ### Ampersand: checker
