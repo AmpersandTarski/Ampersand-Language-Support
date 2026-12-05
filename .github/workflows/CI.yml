@@ -16,12 +16,12 @@ jobs:
         uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
       - name: Install npm dependencies
         run: npm ci
       -
         name: install esbuild
-        run: npm i --global esbuild
+        run: npm i --global --allow-scripts=esbuild esbuild
       -
         name: bundle
         run: npm run bundle
@@ -45,7 +45,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       - name: Install npm dependencies
         run: npm ci
@@ -60,7 +60,7 @@ jobs:
 
       -
         name: install esbuild
-        run: npm i --global esbuild
+        run: npm i --global --allow-scripts=esbuild esbuild
 
       - name: bundle
         run: npm run bundle
