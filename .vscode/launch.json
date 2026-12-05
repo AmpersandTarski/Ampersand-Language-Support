@@ -11,12 +11,13 @@
             "request": "launch",
             "runtimeExecutable": "${execPath}",
             "args": [
-                "--extensionDevelopmentPath=${workspaceFolder}"
+                "--extensionDevelopmentPath=${workspaceFolder}",
+                "${workspaceFolder}/syntaxes/test/ampersand.fixture.adl"
             ],
             "outFiles": [
-                "${workspaceFolder}/out/src/**/*.js"
+                "${workspaceFolder}/out/extension.js"
             ],
-            "preLaunchTask": "npm watch"
+            "preLaunchTask": "Watch extension bundle"
         },
         {
             "name": "Extension Tests",
