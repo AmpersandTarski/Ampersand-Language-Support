@@ -259,13 +259,17 @@
         "@types/node": "^24.19.4",
         "@types/vscode": "^1.102.0",
         "@vscode/test-electron": "^2.5.2",
-        "@vscode/vsce": "^3.6.0",
-        "npm": "^11.4.2",
+        "@vscode/vsce": "4.1.1",
         "ts-node": "^10.9.2",
         "typescript": "^5.8.3"
     },
     "devDependencies": {
         "vscode-oniguruma": "^2.0.1",
         "vscode-textmate": "^9.4.0"
+    },
+    "overrides": {
+        "@vscode/vsce": {
+            "minimatch": "^11.0.10"
+        }
     }
 }
