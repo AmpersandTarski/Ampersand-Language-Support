@@ -1,21 +1,16 @@
-// For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
-// https://github.com/microsoft/vscode-dev-containers/tree/v0.191.0/containers/typescript-node
+// For format details, see https://aka.ms/devcontainer.json.
 {
-    "name": "Node.js & TypeScript2",
+    "name": "Node.js & TypeScript",
     "build": {
         "dockerfile": "Dockerfile",
         "args": {
-            "TYPESCRIPT_NODE_VARIANT": "22",
-            "PROTOTYPE_FRAMEWORK_VERSION": "2.0.0-alpha.5"
+            "TYPESCRIPT_NODE_VARIANT": "26-trixie"
         }
     },
-    "mounts": [
-        "type=bind,source=${localEnv:HOME}${localEnv:USERPROFILE}/.ssh/,target=/home/node/.ssh,readonly"
+    "postCreateCommand": [
+        "sh",
+        ".devcontainer/startup.sh"
     ],
-    "postStartCommand": "sh .devcontainer/startup.sh",
-    "features": {
-        "ghcr.io/devcontainers-extra/features/typescript:2": {}
-    },
     // Set *default* container specific settings.json values on container create.
     "customizations": {
         "vscode": {
@@ -42,10 +37,4 @@
             ]
         }
     }
-    //    "postCreateCommand": "sh .devcontainer/startup.sh"
-    // Use 'forwardPorts' to make a list of ports inside the container available locally.
-    // "forwardPorts": [],
-    // Use 'postCreateCommand' to run commands after the container is created.
-    // "postCreateCommand": "yarn install",
-    // Comment out connect as root instead. More info: https://aka.ms/vscode-remote/containers/non-root.
 }

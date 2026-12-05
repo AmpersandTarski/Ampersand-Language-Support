@@ -1,14 +1,6 @@
-# Exit immediately if a command exits with a non-zero status.
 set -e
 
-npm update --location=global npm
-
-npm install --global npm@latest
-npm install --global @vscode/vsce
-npm install --global typescript
-npm install @types/node
-npm i --global esbuild
-
-# Clear the screen and print welcome text:
-clear 
-cat .devcontainer/welcome.txt  # /usr/local/etc/vscode-dev-containers/first-run-notice.txt
+printf '%s\n' 'Installing npm dependencies...'
+npm ci --no-progress --foreground-scripts
+printf '%s\n\n' 'npm dependencies installed.'
+cat .devcontainer/welcome.txt
